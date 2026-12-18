@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amit Sharma — Machine Learning Engineer &amp; PhD Candidate</title>
+  <meta name="description" content="Personal portfolio of Amit Sharma, PhD Candidate at RWTH Aachen University specializing in physics-aware Computer Vision, Time Series Forecasting, and Deep Learning for industrial systems." />
+
+  <!-- Google Fonts: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Labels & Metrics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#f8fafc',
+            surface: '#ffffff',
+            ink: '#0f172a',
+            muted: '#475569',
+            amberAccent: '#d97706',
+            amberDark: '#b45309',
+            tealAccent: '#0d9488',
+            tealDark: '#0f766e',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js for Interactive Thesis Benchmarks -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* Base Reset & Typography */
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Blueprint Grid Pattern for Hero */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(13, 148, 136, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 148, 136, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Consistent Card Style */
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Filter Pill Active State */
+    .filter-btn {
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Thesis Benchmark Tab Active State */
+    .bench-tab {
+      transition: all 0.15s ease;
+    }
+    .bench-tab.active {
+      background-color: #0d9488;
+      color: #ffffff;
+      border-color: #0d9488;
+    }
+
+    /* Print / Save CV Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10pt;
+        line-height: 1.4;
+      }
+      header,
+      .no-print,
+      .filter-bar,
+      .blueprint-svg {
+        display: none !important;
+      }
+      .blueprint-grid {
+        background: none !important;
+      }
+      section {
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+      }
+      .card {
+        box-shadow: none !important;
+        transform: none !important;
+        border-color: #cbd5e1 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .hidden-by-filter {
+        display: flex !important;
+      }
+      a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 7.5pt;
+        color: #475569;
+      }
+      a.no-print-url::after {
+        content: "";
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink selection:bg-amberAccent/20 selection:text-ink">
+
+  <!-- =========================================================
+       STICKY NAVIGATION HEADER
+  ========================================================== -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-3">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-ink font-mono text-xs font-semibold text-white">
+          AS
+        </span>
+        <div class="leading-tight">
+          <span class="block font-display text-sm font-bold tracking-tight text-ink">Amit Sharma</span>
+          <span class="flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-wider text-slate-500">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-tealAccent"></span>
+            Aachen, DE
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav (Synced Europass Order) -->
+      <nav aria-label="Primary" class="hidden items-center gap-6 lg:flex">
+        <a href="#research" class="text-xs font-medium uppercase tracking-wider text-slate-600 transition-colors hover:text-ink">Research</a>
+        <a href="#education" class="text-xs font-medium uppercase tracking-wider text-slate-600 transition-colors hover:text-ink">Education</a>
+        <a href="#experience" class="text-xs font-medium uppercase tracking-wider text-slate-600 transition-colors hover:text-ink">Experience</a>
+        <a href="#work" class="text-xs font-medium uppercase tracking-wider text-slate-600 transition-colors hover:text-ink">Case Studies</a>
+        <a href="#publications" class="text-xs font-medium uppercase tracking-wider text-slate-600 transition-colors hover:text-ink">Publications</a>
+        <a href="#skills" class="text-xs font-medium uppercase tracking-wider text-slate-600 transition-colors hover:text-ink">Skills</a>
+        <a href="#contact" class="text-xs font-medium uppercase tracking-wider text-slate-600 transition-colors hover:text-ink">Contact</a>
+      </nav>
+
+      <!-- Print CV & Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 rounded-lg bg-ink px-3.5 py-2 font-mono text-xs font-medium text-white transition-colors hover:bg-amberDark"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Print CV</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-ink hover:bg-slate-100 lg:hidden"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer (Synced Europass Order) -->
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-6 py-3 lg:hidden">
+      <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <a href="#research" class="mobile-nav-link rounded-md px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">Research</a>
+        <a href="#education" class="mobile-nav-link rounded-md px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">Education</a>
+        <a href="#experience" class="mobile-nav-link rounded-md px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">Experience</a>
+        <a href="#work" class="mobile-nav-link rounded-md px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">Case Studies</a>
+        <a href="#publications" class="mobile-nav-link rounded-md px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">Publications</a>
+        <a href="#skills" class="mobile-nav-link rounded-md px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">Skills</a>
+        <a href="#contact" class="mobile-nav-link rounded-md px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section class="blueprint-grid relative overflow-hidden border-b border-slate-200 bg-white">
+      <svg class="blueprint-svg pointer-events-none absolute -right-20 -top-16 h-[460px] w-[460px] opacity-[0.16] sm:h-[580px] sm:w-[580px]" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <path d="M90 310C130 160 280 90 410 140C530 185 560 330 470 430C380 530 210 530 130 440C85 390 70 365 90 310Z" stroke="#d97706" stroke-width="1.5" />
+        <path d="M145 315C175 205 290 150 390 188C480 222 504 330 436 404C368 478 238 478 175 408C142 372 130 354 145 315Z" stroke="#0d9488" stroke-width="1.5" />
+        <path d="M200 320C222 246 300 210 368 236C430 260 446 330 400 380C354 430 266 430 222 382C200 358 192 344 200 320Z" stroke="#b45309" stroke-width="1.25" />
+      </svg>
+
+      <div class="relative mx-auto max-w-6xl px-6 py-16 md:py-24">
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-tealAccent/30 bg-tealAccent/5 px-3.5 py-1.5 font-mono text-xs font-medium text-tealDark">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Aachen, North Rhine-Westphalia, Germany</span>
+        </div>
+
+        <h1 class="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          Amit Sharma
+        </h1>
+
+        <p class="mt-4 max-w-4xl font-mono text-xs font-medium leading-relaxed text-amberDark sm:text-sm">
+          Machine Learning Engineer <span class="text-slate-300">|</span> PhD Candidate <span class="text-slate-300">|</span> Computer Vision &amp; Deep Learning for Autonomous Systems <span class="text-slate-300">|</span> Python &amp; PyTorch <span class="text-slate-300">|</span> Ex-Siemens
+        </p>
+
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+          Physics-aware Computer Vision and Deep Learning for complex industrial environments—translating algorithms into scalable real-world applications from object detection for process monitoring to predictive modeling for high-stakes engineering systems.
+        </p>
+
+        <!-- CTAs -->
+        <div class="no-print mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="#work"
+            class="inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+          >
+            <span>Explore Research</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-amberAccent hover:text-amberDark"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Print / Save CV</span>
+          </button>
+        </div>
+
+        <!-- Links Row -->
+        <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-slate-200 pt-6 font-mono text-xs text-slate-600">
+          <div class="inline-flex items-center gap-2">
+            <a href="mailto:amit_sharma07@live.in" class="no-print-url inline-flex items-center gap-2 transition-colors hover:text-amberDark">
+              <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              amit_sharma07@live.in
+            </a>
+            <button
+              type="button"
+              data-copy-email
+              class="no-print rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600 transition-colors hover:border-amberAccent hover:text-amberDark"
+            >
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <a href="https://www.linkedin.com/in/amit-sharma-533001a8" target="_blank" rel="noopener noreferrer" class="no-print-url inline-flex items-center gap-1.5 transition-colors hover:text-tealDark">
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.researchgate.net/profile/Amit-Sharma-299/research" target="_blank" rel="noopener noreferrer" class="no-print-url inline-flex items-center gap-1.5 transition-colors hover:text-tealDark">
+            ResearchGate <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://github.com/AmitSharma-94" target="_blank" rel="noopener noreferrer" class="no-print-url inline-flex items-center gap-1.5 transition-colors hover:text-ink">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         01 — RESEARCH NARRATIVE & PILLARS
+    ========================================================== -->
+    <section id="research" class="border-b border-slate-200 py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amberDark">01 — Research Narrative</span>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink">Core Research Pillars</h2>
+          </div>
+          <span class="font-mono text-xs text-slate-400">THEORY → INDUSTRIAL DEPLOYMENT</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Pillar 1 -->
+          <article class="card flex h-full flex-col p-6">
+            <div class="mb-4 flex items-center justify-between">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amberDark">Pillar 01</span>
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amberAccent/10 text-amberDark">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink">Computer Vision for Process Monitoring</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted">
+              Object detection, bubble detection, and multiphase flow analysis in metallurgy and high-temperature industrial environments.
+            </p>
+            <div class="mt-auto pt-5">
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-700">YOLO</span>
+                <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-700">Multiphase Flow</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="card flex h-full flex-col p-6">
+            <div class="mb-4 flex items-center justify-between">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-tealDark">Pillar 02</span>
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-tealAccent/10 text-tealDark">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink">Time Series Forecasting for Industrial Systems</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted">
+              Sequential deep learning using RNN, TCN, and WaveNet architectures for turbomachinery dynamics and high-frequency telemetry.
+            </p>
+            <div class="mt-auto pt-5">
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-700">RNN / TCN</span>
+                <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-700">WaveNet</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="card flex h-full flex-col p-6">
+            <div class="mb-4 flex items-center justify-between">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink">Pillar 03</span>
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-ink">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink">Physics-Aware Engineering AI</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted">
+              Bridging Mechanical &amp; Computational Engineering, CFD simulation workflows, and full-lifecycle ML deployment for reliable industrial systems.
+            </p>
+            <div class="mt-auto pt-5">
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-700">CFD / ANSYS CFX</span>
+                <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-700">PyTorch</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02 — EDUCATION (EUROPASS ORDER: BEFORE EXPERIENCE)
+    ========================================================== -->
+    <section id="education" class="border-b border-slate-200 bg-white py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-tealDark">02 — Academic Background</span>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink">Education</h2>
+          </div>
+          <span class="font-mono text-xs text-slate-400">EUROPASS CV ORDER</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <!-- PhD -->
+          <article class="card flex h-full flex-col p-6">
+            <span class="font-mono text-xs font-semibold text-amberDark">April 2022 – Present</span>
+            <h3 class="mt-2 font-display text-lg font-bold text-ink">Doctor of Philosophy (PhD)</h3>
+            <p class="mt-1 text-sm font-semibold text-slate-700">RWTH Aachen University</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Dept. for Industrial Furnaces and Heat Engineering.
+            </p>
+            <div class="mt-auto pt-5 font-mono text-[11px] text-slate-500">
+              Aachen, Germany
+            </div>
+          </article>
+
+          <!-- M.Sc. -->
+          <article class="card flex h-full flex-col p-6">
+            <span class="font-mono text-xs font-semibold text-tealDark">2018 – 2021</span>
+            <h3 class="mt-2 font-display text-lg font-bold text-ink">M.Sc. Computational Engineering</h3>
+            <p class="mt-1 text-sm font-semibold text-slate-700">University of Erlangen-Nuremberg (FAU)</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Focus: Thermo &amp; Fluid Dynamics. Master's Thesis (Grade 1): <em>Prediction of Steam Turbine Blade Vibration Amplitudes using Machine Learning Methods</em>, written at Lehrstuhl für Mustererkennung (Informatik 5), June 7 – Dec 7, 2021.
+            </p>
+            <div class="mt-auto pt-5 font-mono text-[11px] text-slate-500">
+              Erlangen, Germany
+            </div>
+          </article>
+
+          <!-- B.Tech. -->
+          <article class="card flex h-full flex-col p-6 md:col-span-2 lg:col-span-1">
+            <span class="font-mono text-xs font-semibold text-slate-500">2011 – 2015</span>
+            <h3 class="mt-2 font-display text-lg font-bold text-ink">B.Tech. Mechanical Engineering</h3>
+            <p class="mt-1 text-sm font-semibold text-slate-700">Lovely Professional University</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Undergraduate foundation in thermodynamics, fluid mechanics, and mechanical systems engineering.
+            </p>
+            <div class="mt-auto pt-5 font-mono text-[11px] text-slate-500">
+              India
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03 — EXPERIENCE & RESEARCH TIMELINE
+    ========================================================== -->
+    <section id="experience" class="border-b border-slate-200 py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amberDark">03 — Career &amp; Research</span>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink">Experience &amp; Research Timeline</h2>
+          </div>
+
+          <div class="filter-bar flex flex-wrap gap-2" role="group" aria-label="Filter experience">
+            <button type="button" data-exp-filter="all" class="filter-btn active rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700">All</button>
+            <button type="button" data-exp-filter="cv" class="filter-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700">Computer Vision</button>
+            <button type="button" data-exp-filter="industrial" class="filter-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700">Industrial Systems</button>
+            <button type="button" data-exp-filter="tsf" class="filter-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700">Time Series Forecasting</button>
+          </div>
+        </div>
+
+        <!-- Clean Left Timeline Rail -->
+        <div class="relative space-y-5 border-l-2 border-slate-200 pl-6 sm:pl-8">
+
+          <!-- RWTH Aachen -->
+          <article class="exp-item card relative flex flex-col p-6" data-categories="cv industrial">
+            <span class="absolute -left-[33px] top-7 h-3.5 w-3.5 rounded-full border-2 border-amberAccent bg-white sm:-left-[41px]"></span>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-bold text-ink">Research Assistant</h3>
+                <p class="mt-0.5 text-sm font-medium text-slate-700">RWTH Aachen University — Dept. for Industrial Furnaces and Heat Engineering</p>
+              </div>
+              <div class="shrink-0 text-left sm:text-right">
+                <p class="font-mono text-xs font-semibold text-ink">Apr 2022 – Present</p>
+                <p class="font-mono text-[11px] text-slate-500">Aachen, Germany</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              PhD candidate developing physics-aware Computer Vision and multi-sensor AI solutions for metallurgical bubble detection and Electric Arc Furnace (EAF) optimization.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-amberAccent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-amberDark">Computer Vision</span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-700">Industrial Systems</span>
+            </div>
+          </article>
+
+          <!-- Siemens Energy: Master Thesis -->
+          <article class="exp-item card relative flex flex-col p-6" data-categories="tsf">
+            <span class="absolute -left-[33px] top-7 h-3.5 w-3.5 rounded-full border-2 border-tealAccent bg-white sm:-left-[41px]"></span>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-bold text-ink">Master Thesis</h3>
+                <p class="mt-0.5 text-sm font-medium text-slate-700">Siemens Energy</p>
+              </div>
+              <div class="shrink-0 text-left sm:text-right">
+                <p class="font-mono text-xs font-semibold text-ink">Jun 2021 – Dec 2021</p>
+                <p class="font-mono text-[11px] text-slate-500">Mülheim an der Ruhr, Germany</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              <em>Prediction of Steam Turbine Blade Vibration Amplitudes using Machine Learning Methods</em> (Grade 1).
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-tealAccent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-tealDark">Time Series Forecasting</span>
+            </div>
+          </article>
+
+          <!-- Siemens Energy: Werkstudent -->
+          <article class="exp-item card relative flex flex-col p-6" data-categories="tsf">
+            <span class="absolute -left-[33px] top-7 h-3.5 w-3.5 rounded-full border-2 border-tealAccent bg-white sm:-left-[41px]"></span>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-bold text-ink">Werkstudent</h3>
+                <p class="mt-0.5 text-sm font-medium text-slate-700">Siemens Energy</p>
+              </div>
+              <div class="shrink-0 text-left sm:text-right">
+                <p class="font-mono text-xs font-semibold text-ink">Nov 2020 – Jun 2021</p>
+                <p class="font-mono text-[11px] text-slate-500">Mülheim an der Ruhr, Germany</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              <em>Prediction of Thermodynamic Properties of Low-Pressure Steam Turbines using Machine Learning / Neural Network Algorithms.</em>
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-tealAccent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-tealDark">Time Series Forecasting</span>
+            </div>
+          </article>
+
+          <!-- Siemens Healthineers -->
+          <article class="exp-item card relative flex flex-col p-6" data-categories="industrial">
+            <span class="absolute -left-[33px] top-7 h-3.5 w-3.5 rounded-full border-2 border-slate-400 bg-white sm:-left-[41px]"></span>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-bold text-ink">Werkstudent, Advanced Therapy</h3>
+                <p class="mt-0.5 text-sm font-medium text-slate-700">Siemens Healthineers</p>
+              </div>
+              <div class="shrink-0 text-left sm:text-right">
+                <p class="font-mono text-xs font-semibold text-ink">Feb 2019 – Oct 2020</p>
+                <p class="font-mono text-[11px] text-slate-500">Forchheim, Germany</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Developed and maintained the Third-Party Catalogue for Open Source Software.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-700">Industrial Systems</span>
+            </div>
+          </article>
+
+          <!-- Cognizant -->
+          <article class="exp-item card relative flex flex-col p-6" data-categories="industrial">
+            <span class="absolute -left-[33px] top-7 h-3.5 w-3.5 rounded-full border-2 border-slate-400 bg-white sm:-left-[41px]"></span>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-bold text-ink">Programmer Analyst (Manulife Financials)</h3>
+                <p class="mt-0.5 text-sm font-medium text-slate-700">Cognizant</p>
+              </div>
+              <div class="shrink-0 text-left sm:text-right">
+                <p class="font-mono text-xs font-semibold text-ink">Jan 2016 – Mar 2017</p>
+                <p class="font-mono text-[11px] text-slate-500">Kolkata Area, India</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Requirements analysis (RTM, BRD), test scenarios/cases, QC, HP ALM, and defect tracking.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-700">Industrial Systems</span>
+            </div>
+          </article>
+
+          <!-- NTPC -->
+          <article class="exp-item card relative flex flex-col p-6" data-categories="industrial">
+            <span class="absolute -left-[33px] top-7 h-3.5 w-3.5 rounded-full border-2 border-slate-400 bg-white sm:-left-[41px]"></span>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-bold text-ink">Summer Intern, Maintenance Dept.</h3>
+                <p class="mt-0.5 text-sm font-medium text-slate-700">NTPC</p>
+              </div>
+              <div class="shrink-0 text-left sm:text-right">
+                <p class="font-mono text-xs font-semibold text-ink">Jun 2014 – Jul 2014</p>
+                <p class="font-mono text-[11px] text-slate-500">India</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Vocational trainee in boilers, turbines, and fly ash handling.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-700">Industrial Systems</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04 — SELECTED WORK / CASE STUDIES (DECOUPLED + INTERACTIVE)
+    ========================================================== -->
+    <section id="work" class="border-b border-slate-200 bg-white py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-tealDark">04 — Selected Work</span>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink">Case Studies</h2>
+          </div>
+
+          <div class="filter-bar flex flex-wrap gap-2" role="group" aria-label="Filter case studies">
+            <button type="button" data-work-filter="all" class="filter-btn active rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700">All</button>
+            <button type="button" data-work-filter="cv" class="filter-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700">Computer Vision</button>
+            <button type="button" data-work-filter="industrial" class="filter-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700">Industrial Systems</button>
+            <button type="button" data-work-filter="tsf" class="filter-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700">Time Series Forecasting</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+          <!-- Card A: Monocular Depth Estimation for EAF Hot Heel (NEW FROM SRIN 2026) -->
+          <article class="work-item card flex h-full flex-col p-6" data-categories="cv industrial">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-full bg-amberAccent/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-amberDark">Computer Vision</span>
+                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-slate-700">Industrial Systems</span>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">RWTH Aachen · Open Access</span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-ink">Monocular Depth Estimation for Hot Heel Depth Assessment</h3>
+
+            <dl class="mt-5 space-y-3 text-sm">
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Problem</dt>
+                <dd class="mt-1 leading-relaxed text-muted">
+                  Post-tapping hot heel depth estimation inside an industrial Electric Arc Furnace (EAF) at &gt;1600°C where probes degrade and lasers/radar face glare, dust, and slag ambiguity.
+                </dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Approach</dt>
+                <dd class="mt-1 leading-relaxed text-muted">
+                  Evaluated DA1, DA2, DA3 (Hugging Face checkpoints), and ZoeDepth on 6 HDR heats (Moog Pieper FK CM 4526 5 2 IQ) across 3 wear phases (A1–A2, B1–B2, C1–C2), orthographic 3D point-cloud projection, CloudCompare scaling (panel 0.28×, burner 0.37× diameter), and 3-point trigonometry.
+                </dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Findings &amp; Caveats</dt>
+                <dd class="mt-1 leading-relaxed text-muted">
+                  Inter-model mean depth range 0.30–0.66 m (mean 0.48 m). DA2 showed best overall consistency; ZoeDepth strongest planar flatness prior; DA3 highest erosion sensitivity. Feasibility study with ~17% radial magnification bias and no ground-truth dip/LiDAR validation.
+                </dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Stack</dt>
+                <dd class="mt-1.5 flex flex-wrap gap-2">
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">Depth Anything v1–v3</span>
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">ZoeDepth</span>
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">CloudCompare</span>
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">3D Point Clouds</span>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-auto border-t border-slate-100 pt-4 text-xs text-slate-600">
+              Publication:
+              <a href="https://doi.org/10.1002/srin.70826" target="_blank" rel="noopener noreferrer" class="font-medium text-amberDark underline underline-offset-2 hover:text-ink">steel research international (2026) · DOI ↗</a>
+            </div>
+          </article>
+
+          <!-- Card B: YOLOv5 Bubble Detection & Segmentation (DECOUPLED) -->
+          <article class="work-item card flex h-full flex-col p-6" data-categories="cv">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full bg-amberAccent/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-amberDark">Computer Vision</span>
+              <span class="font-mono text-[11px] text-slate-400">RWTH Aachen</span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-ink">YOLOv5 Bubble Detection &amp; Segmentation</h3>
+
+            <dl class="mt-5 space-y-3 text-sm">
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Problem</dt>
+                <dd class="mt-1 leading-relaxed text-muted">
+                  Automated detection and instance segmentation of bubbles in multiphase metallurgical flows.
+                </dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Approach</dt>
+                <dd class="mt-1 leading-relaxed text-muted">
+                  Evaluated YOLOv5 (s, m, xl) on the BubCNN multiphase flow dataset (&gt;0.98 box precision, &gt;0.97 mask precision, mAP50–95 &gt;0.84 box / &gt;0.73 mask), alongside comparative YOLO architecture assessment for SteelSIM 2025.
+                </dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Stack</dt>
+                <dd class="mt-1.5 flex flex-wrap gap-2">
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">Python</span>
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">PyTorch</span>
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">YOLOv5</span>
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">Multiphase Flow</span>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-auto border-t border-slate-100 pt-4 text-xs text-slate-600">
+              Outputs:
+              <a href="https://doi.org/10.20944/preprints202408.1050.v1" target="_blank" rel="noopener noreferrer" class="font-medium text-amberDark underline underline-offset-2 hover:text-ink">Preprints.org (2024) ↗</a>
+              &amp;
+              <a href="#publications" class="font-medium text-amberDark underline underline-offset-2 hover:text-ink">SteelSIM 2025</a>
+            </div>
+          </article>
+
+          <!-- Card C: MultiSensEAF (DECOUPLED) -->
+          <article class="work-item card flex h-full flex-col p-6" data-categories="industrial">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-slate-700">Industrial Systems</span>
+              <span class="font-mono text-[11px] text-slate-400">RWTH Aachen</span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-ink">MultiSensEAF: Scrap Mix &amp; Melt-Down Optimization</h3>
+
+            <dl class="mt-5 space-y-3 text-sm">
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Problem</dt>
+                <dd class="mt-1 leading-relaxed text-muted">
+                  Optimizing scrap mix and melt-down operation in Electric Arc Furnaces (EAF).
+                </dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Approach</dt>
+                <dd class="mt-1 leading-relaxed text-muted">
+                  Multi-sensor data integration and industrial process monitoring to improve operational awareness and furnace efficiency.
+                </dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Domain</dt>
+                <dd class="mt-1.5 flex flex-wrap gap-2">
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">Electric Arc Furnace</span>
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">Multi-Sensor Integration</span>
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">Process Monitoring</span>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-auto border-t border-slate-100 pt-4 text-xs text-slate-600">
+              Conference:
+              <a href="#publications" class="font-medium text-tealDark underline underline-offset-2 hover:text-ink">EEC2024 — 13th European Electric Steelmaking Conference</a>
+            </div>
+          </article>
+
+          <!-- Card D: Master's Thesis (FEATURED FULL-WIDTH WITH INTERACTIVE BENCHMARKS) -->
+
+          <!-- Card C: Master's Thesis (FEATURED FULL-WIDTH WITH INTERACTIVE BENCHMARKS) -->
+          <article class="work-item card flex h-full flex-col p-6 md:col-span-2" data-categories="tsf">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full bg-tealAccent/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-tealDark">Time Series Forecasting</span>
+                <span class="rounded-full bg-amberAccent/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-amberDark">Master's Thesis · Grade 1</span>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">Siemens Energy &amp; FAU · June 7 – Dec 7, 2021</span>
+            </div>
+
+            <h3 class="font-display text-2xl font-bold text-ink">Steam Turbine Blade Vibration Amplitude Prediction</h3>
+            <p class="mt-2 max-w-4xl text-sm leading-relaxed text-muted">
+              Evaluated machine learning, sequential deep learning, and 3D transient CFD simulation workflows to predict unsteady low-pressure steam turbine blade vibrations (Mode 4, Blade 47 &amp; Blade 34) during start-up and low-load operation.
+            </p>
+
+            <!-- Interactive Benchmark Tabs -->
+            <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+              <div class="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                  <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-tealDark">Interactive Thesis Benchmarks</span>
+                  <p id="bench-subtitle" class="mt-0.5 text-xs text-slate-600">
+                    Batch Approach (Blade 47, Mode 4) — Realistic operating sequence split comparing Spearman ρ, Pearson r, and R² Score.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Master thesis benchmark views">
+                  <button type="button" role="tab" aria-selected="true" data-bench-tab="batch" class="bench-tab active rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-slate-700">Batch (Blade 47)</button>
+                  <button type="button" role="tab" aria-selected="false" data-bench-tab="shuffle" class="bench-tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-slate-700">Random Shuffle</button>
+                  <button type="button" role="tab" aria-selected="false" data-bench-tab="cv" class="bench-tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-slate-700">5-Fold CV (47 vs 34)</button>
+                  <button type="button" role="tab" aria-selected="false" data-bench-tab="sensitivity" class="bench-tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-slate-700">Sensitivity Analysis</button>
+                </div>
+              </div>
+
+              <!-- Chart Container -->
+              <div class="relative h-[300px] w-full rounded-lg border border-slate-200 bg-white p-3 sm:h-[340px] sm:p-4">
+                <canvas id="thesisChart" aria-label="Interactive Master's Thesis benchmark chart"></canvas>
+              </div>
+
+              <!-- Dynamic Metric Note / Legend Strip -->
+              <div id="bench-footnote" class="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500">
+                <span>Hover bars to inspect exact MSE &amp; MAE values.</span>
+                <span>Source: mt.pdf (Table 4.3 · Blade 47, Mode 4)</span>
+              </div>
+            </div>
+
+            <!-- Metadata Strip -->
+            <div class="mt-auto grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 text-xs text-slate-600 lg:grid-cols-3">
+              <div>
+                <span class="block font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Advisors</span>
+                <p class="mt-1 leading-relaxed text-slate-700">
+                  Aleksandra Thamm, Florian Thamm, Markus Harks, Dr. Oliver Pütz, Prof. Dr. Andreas Maier
+                </p>
+              </div>
+              <div>
+                <span class="block font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Stack</span>
+                <p class="mt-1 leading-relaxed text-slate-700">
+                  Python 3.7, TensorFlow/Keras 2.5, Scikit-Learn 1.0, Pyrenn, ANSYS CFX 18.2, NUMECA AutoGrid
+                </p>
+              </div>
+              <div>
+                <span class="block font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Confidentiality Note</span>
+                <p class="mt-1 leading-relaxed text-slate-700">
+                  Normalized / dimensionless units reported in accordance with the Siemens Energy data protection agreement.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card D: Low-Pressure Steam Turbine Thermodynamic Property Prediction -->
+          <article class="work-item card flex h-full flex-col p-6" data-categories="tsf">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full bg-tealAccent/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-tealDark">Time Series Forecasting</span>
+              <span class="font-mono text-[11px] text-slate-400">Siemens Energy</span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-ink">Low-Pressure Steam Turbine Thermodynamic Property Prediction</h3>
+
+            <dl class="mt-5 space-y-3 text-sm">
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Problem</dt>
+                <dd class="mt-1 leading-relaxed text-muted">
+                  Accelerating thermodynamic property estimation for low-pressure steam turbines across operating conditions.
+                </dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Approach</dt>
+                <dd class="mt-1 leading-relaxed text-muted">
+                  Applied machine learning and neural network algorithms trained on sequential steam turbine operating states.
+                </dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Stack</dt>
+                <dd class="mt-1.5 flex flex-wrap gap-2">
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">Python</span>
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">Neural Networks</span>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-auto border-t border-slate-100 pt-4 font-mono text-[11px] text-slate-500">
+              Werkstudent · Nov 2020 – Jun 2021 · Mülheim an der Ruhr
+            </div>
+          </article>
+
+          <!-- Card E: Third-Party Catalogue for Open Source Software -->
+          <article class="work-item card flex h-full flex-col p-6" data-categories="industrial">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-slate-700">Industrial Systems</span>
+              <span class="font-mono text-[11px] text-slate-400">Siemens Healthineers</span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-ink">Third-Party Catalogue for Open Source Software</h3>
+
+            <dl class="mt-5 space-y-3 text-sm">
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Problem</dt>
+                <dd class="mt-1 leading-relaxed text-muted">
+                  Maintaining structured governance and compliance tracking for open-source software dependencies in the Advanced Therapy department.
+                </dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Approach</dt>
+                <dd class="mt-1 leading-relaxed text-muted">
+                  Developed and maintained the Third-Party Catalogue for Open Source Software to support engineering and compliance workflows.
+                </dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Scope</dt>
+                <dd class="mt-1.5 flex flex-wrap gap-2">
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">OSS Governance</span>
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">Catalogue Engineering</span>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-auto border-t border-slate-100 pt-4 font-mono text-[11px] text-slate-500">
+              Werkstudent, Advanced Therapy · Feb 2019 – Oct 2020 · Forchheim
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05 — PUBLICATIONS, PREPRINTS & CONFERENCES
+    ========================================================== -->
+    <section id="publications" class="border-b border-slate-200 py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amberDark">05 — Dissemination</span>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink">Publications, Preprints &amp; Conferences</h2>
+          </div>
+
+          <div class="filter-bar flex flex-wrap gap-2" role="group" aria-label="Filter publications">
+            <button type="button" data-pub-filter="all" class="filter-btn active rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700">All</button>
+            <button type="button" data-pub-filter="journal" class="filter-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700">Journal Articles</button>
+            <button type="button" data-pub-filter="conference" class="filter-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700">Conference Papers</button>
+            <button type="button" data-pub-filter="preprint" class="filter-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700">Preprints</button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- 1. Journal Article: Monocular Depth Estimation (2026, Open Access) -->
+          <article class="pub-item card flex flex-col p-6" data-pub-category="journal">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-full bg-amberAccent/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-amberDark">Journal Article · Open Access</span>
+                <span class="rounded-full bg-tealAccent/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-tealDark">RFCS 101112488</span>
+              </div>
+              <span class="font-mono text-xs text-slate-500">steel research international, 2026; 1–14</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">
+              Monocular Depth Estimation for Hot Heel Depth Assessment in an Industrial Electric Arc Furnace: A Comparative Feasibility Study
+            </h3>
+            <p class="mt-1 text-sm text-muted">
+              Amit Sharma, Sami Elsabagh, Thomas Echterhof, Christian Wuppermann · Georgsmarienhütte GmbH
+            </p>
+            <p class="mt-1.5 font-mono text-xs text-slate-500">
+              Received 30 June 2026 · Revised 6 October 2026 · Accepted 20 November 2026 · DOI: 10.1002/srin.70826
+            </p>
+            <div class="mt-4">
+              <a
+                href="https://doi.org/10.1002/srin.70826"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-amberAccent/30 bg-amberAccent/5 px-3.5 py-1.5 font-mono text-xs font-medium text-amberDark transition-colors hover:bg-amberAccent hover:text-white"
+              >
+                <span>View Article (DOI)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Preprint: YOLOv5 Bubble Detection & Segmentation -->
+          <article class="pub-item card flex flex-col p-6" data-pub-category="preprint">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full bg-tealAccent/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-tealDark">Preprint</span>
+              <span class="font-mono text-xs text-slate-500">Preprints.org · August 2024</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">
+              Deep Learning Approach for Bubble Detection and Segmentation with YOLOv5
+            </h3>
+            <p class="mt-1 text-sm text-muted">
+              Amit Sharma, Jan Moritz Eickhoff, Thomas Echterhof, Christian Wuppermann
+            </p>
+            <p class="mt-1.5 font-mono text-xs text-slate-500">DOI: 10.20944/preprints202408.1050.v1</p>
+            <div class="mt-4">
+              <a
+                href="https://doi.org/10.20944/preprints202408.1050.v1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-tealAccent/30 bg-tealAccent/5 px-3.5 py-1.5 font-mono text-xs font-medium text-tealDark transition-colors hover:bg-tealAccent hover:text-white"
+              >
+                <span>View Preprint (DOI)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Conference Paper: SteelSIM 2025 -->
+          <article class="pub-item card flex flex-col p-6" data-pub-category="conference">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-slate-700">Conference Paper</span>
+                <span class="rounded-full bg-amberAccent/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-amberDark">Computer Vision</span>
+              </div>
+              <span class="font-mono text-xs text-slate-500">2025</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">
+              Comparative Assessment of YOLO Architectures for Bubble Detection in Metallurgical Processes
+            </h3>
+            <p class="mt-1.5 text-sm text-muted"><em>SteelSIM 2025</em></p>
+          </article>
+
+          <!-- 4. Conference Paper: EEC2024 -->
+          <article class="pub-item card flex flex-col p-6" data-pub-category="conference">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-slate-700">Conference Paper</span>
+              <span class="font-mono text-xs text-slate-500">2024</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">
+              Optimizing scrap mix and melt-down operation in the EAF - the MultiSensEAF project
+            </h3>
+            <p class="mt-1.5 text-sm text-muted"><em>EEC2024 - 13th European Electric Steelmaking Conference</em></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         06 — SKILLS, LANGUAGES & CERTIFICATIONS
+    ========================================================== -->
+    <section id="skills" class="border-b border-slate-200 bg-white py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="mb-10">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-tealDark">06 — Capabilities</span>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink">Skills, Languages &amp; Certifications</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <!-- ML & CV -->
+          <article class="card flex h-full flex-col p-6">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-amberDark">ML &amp; Computer Vision</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-ink">Python</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-ink">PyTorch</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-ink">Object Detection</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-ink">Multiphase Flow</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-ink">Time Series Forecasting</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-ink">TensorFlow / Keras</li>
+            </ul>
+          </article>
+
+          <!-- Engineering & Simulation -->
+          <article class="card flex h-full flex-col p-6">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-tealDark">Engineering &amp; Simulation</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-ink">ANSYS CFX</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-ink">NUMECA AutoGrid</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-ink">Thermo &amp; Fluid Dynamics</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-ink">Steam Turbines</li>
+              <li class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-ink">Process Monitoring</li>
+            </ul>
+          </article>
+
+          <!-- Languages & Certifications -->
+          <article class="card flex h-full flex-col p-6 md:col-span-2 lg:col-span-1">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-ink">Languages &amp; Certifications</h3>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span class="font-medium text-ink">English</span>
+                <span class="font-mono text-[11px] text-slate-500">Native / Bilingual</span>
+              </li>
+              <li class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span class="font-medium text-ink">Hindi</span>
+                <span class="font-mono text-[11px] text-slate-500">Native / Bilingual</span>
+              </li>
+              <li class="flex items-center justify-between pb-1">
+                <span class="font-medium text-ink">German</span>
+                <span class="font-mono text-[11px] text-slate-500">Limited Working</span>
+              </li>
+            </ul>
+            <div class="mt-auto border-t border-slate-100 pt-4">
+              <ul class="flex flex-wrap gap-2">
+                <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700">Goethe-Zertifikat A1 &amp; A2</li>
+                <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700">AMCAT Certified Proficiency in English</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         07 — CONTACT & FOOTER
+    ========================================================== -->
+    <section id="contact" class="py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="rounded-2xl bg-ink p-8 text-white shadow-lg sm:p-12">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amberAccent">07 — Contact</span>
+          <h2 class="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            Let's discuss Computer Vision, Time Series Forecasting, or industrial AI research.
+          </h2>
+          <p class="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            Based in Aachen, Germany. Feel free to reach out for research collaborations, technical exchanges, or engineering opportunities.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="mailto:amit_sharma07@live.in"
+              class="no-print-url inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 font-mono text-sm font-semibold text-ink transition-colors hover:bg-amberAccent hover:text-white"
+            >
+              amit_sharma07@live.in
+            </a>
+            <button
+              type="button"
+              data-copy-email
+              class="no-print inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-3 font-mono text-xs font-medium text-white transition-colors hover:border-amberAccent hover:bg-amberAccent/20"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="copy-label">Copy Email</span>
+            </button>
+          </div>
+
+          <div class="mt-10 flex flex-wrap items-center gap-6 border-t border-white/15 pt-8 font-mono text-xs text-slate-300">
+            <a href="https://www.linkedin.com/in/amit-sharma-533001a8" target="_blank" rel="noopener noreferrer" class="no-print-url transition-colors hover:text-amberAccent">LinkedIn ↗</a>
+            <a href="https://www.researchgate.net/profile/Amit-Sharma-299/research" target="_blank" rel="noopener noreferrer" class="no-print-url transition-colors hover:text-tealAccent">ResearchGate ↗</a>
+            <a href="https://github.com/AmitSharma-94" target="_blank" rel="noopener noreferrer" class="no-print-url transition-colors hover:text-white">GitHub ↗</a>
+          </div>
+
+          <footer class="mt-8 flex flex-col gap-2 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+            <p>© 2026 Amit Sharma · Aachen, Germany</p>
+            <p class="font-mono text-[11px] text-slate-500">50.7753° N, 6.0839° E</p>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // 2. Reusable Interactive Filter Setup
+    function setupFilter(buttonAttr, itemSelector, itemAttr, isMulti) {
+      const buttons = document.querySelectorAll(`[${buttonAttr}]`);
+      const items = document.querySelectorAll(itemSelector);
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute(buttonAttr);
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          items.forEach((item) => {
+            const raw = item.getAttribute(itemAttr) || '';
+            const match = filter === 'all' || (isMulti ? raw.split(' ').includes(filter) : raw === filter);
+            item.classList.toggle('hidden', !match);
+            item.classList.toggle('hidden-by-filter', !match);
+          });
+        });
+      });
+    }
+
+    setupFilter('data-exp-filter', '.exp-item', 'data-categories', true);
+    setupFilter('data-work-filter', '.work-item', 'data-categories', true);
+    setupFilter('data-pub-filter', '.pub-item', 'data-pub-category', false);
+
+    // 3. One-Click Copy Email (execCommand for iframe compatibility)
+    document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const email = 'amit_sharma07@live.in';
+        const textarea = document.createElement('textarea');
+        textarea.value = email;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        const labelEl = btn.querySelector('.copy-label') || btn;
+        const originalText = labelEl.textContent;
+        try {
+          document.execCommand('copy');
+          labelEl.textContent = 'Copied!';
+        } catch (err) {
+          labelEl.textContent = 'Failed';
+        } finally {
+          document.body.removeChild(textarea);
+          setTimeout(() => {
+            labelEl.textContent = originalText;
+          }, 2000);
+        }
+      });
+    });
+
+    // 4. Interactive Master's Thesis Benchmark Charts (Exact Data from mt.pdf)
+    const benchSubtitle = document.getElementById('bench-subtitle');
+    const benchFootnote = document.getElementById('bench-footnote');
+    const canvasEl = document.getElementById('thesisChart');
+    let thesisChart = null;
+
+    const batchDetails = [
+      { model: 'RF Regressor', mse: '0.02', mae: '0.09', spearman: 0.48, pearson: 0.73, r2: 0.50 },
+      { model: 'DTR', mse: '0.03', mae: '0.11', spearman: 0.59, pearson: 0.54, r2: 0.24 },
+      { model: 'MLP', mse: '0.02', mae: '0.08', spearman: 0.78, pearson: 0.89, r2: 0.46 },
+      { model: 'RNN', mse: '0.01', mae: '0.06', spearman: 0.93, pearson: 0.90, r2: 0.63 },
+      { model: 'Pyrenn', mse: '0.02', mae: '0.08', spearman: 0.81, pearson: 0.78, r2: 0.52 },
+      { model: 'WaveNets (TCN)', mse: '0.01', mae: '0.06', spearman: 0.90, pearson: 0.87, r2: 0.64 },
+    ];
+
+    const shuffleDetails = [
+      { model: 'RF (All)', mse: '0.001', spearman: 0.97, r2: 0.95 },
+      { model: 'RF (5)', mse: '0.003', spearman: 0.95, r2: 0.88 },
+      { model: 'DTR (All)', mse: '0.002', spearman: 0.97, r2: 0.92 },
+      { model: 'DTR (5)', mse: '0.005', spearman: 0.95, r2: 0.81 },
+      { model: 'MLP (All)', mse: '0.004', spearman: 0.94, r2: 0.86 },
+      { model: 'MLP (5)', mse: '0.008', spearman: 0.91, r2: 0.71 },
+    ];
+
+    const cvModels = ['RF Regressor', 'DTR', 'MLP', 'RNN', 'WaveNets (TCN)'];
+    const cvB47 = { spearman: [0.42, 0.54, 0.71, 0.74, 0.77], r2: [0.001, -0.21, 0.25, 0.26, 0.32], mse: ['0.05', '0.06', '0.04', '0.03', '0.03'] };
+    const cvB34 = { spearman: [0.50, 0.67, 0.75, 0.75, 0.76], r2: [-0.04, -0.10, 0.21, 0.35, 0.29], mse: ['0.05', '0.05', '0.04', '0.03', '0.03'] };
+
+    const sensitivityData = [
+      { feature: 'Temp Kendal', spearman: 0.82, pearson: 0.61 },
+      { feature: 'Condenser Pressure', spearman: 0.82, pearson: 0.50 },
+      { feature: 'LP Inlet', spearman: 0.80, pearson: 0.48 },
+      { feature: 'Temp after LP', spearman: 0.69, pearson: 0.43 },
+      { feature: 'Mass Flow', spearman: 0.46, pearson: 0.25 },
+      { feature: 'Torque Motor', spearman: 0.10, pearson: 0.045 },
+      { feature: 'Temp before LP', spearman: 0.04, pearson: 0.01 },
+    ];
+
+    const baseFont = { family: "'JetBrains Mono', monospace", size: 11 };
+
+    function renderThesisChart(tabKey) {
+      if (!canvasEl || typeof Chart === 'undefined') return;
+      if (thesisChart) {
+        thesisChart.destroy();
+      }
+
+      const ctx = canvasEl.getContext('2d');
+
+      if (tabKey === 'batch') {
+        benchSubtitle.textContent = 'Batch Approach (Blade 47, Mode 4) — Realistic operating sequence split comparing Spearman ρ, Pearson r, and R² Score.';
+        benchFootnote.innerHTML = '<span>Hover bars to inspect exact MSE &amp; MAE values.</span><span>Source: mt.pdf (Table 4.3 · Blade 47, Mode 4)</span>';
+
+        thesisChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: batchDetails.map((d) => d.model),
+            datasets: [
+              { label: 'Spearman ρ', data: batchDetails.map((d) => d.spearman), backgroundColor: '#0d9488', borderRadius: 4 },
+              { label: 'Pearson r', data: batchDetails.map((d) => d.pearson), backgroundColor: '#d97706', borderRadius: 4 },
+              { label: 'R² Score', data: batchDetails.map((d) => d.r2), backgroundColor: '#0f172a', borderRadius: 4 },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+              x: { ticks: { font: baseFont, color: '#334155' }, grid: { display: false } },
+              y: { min: 0, max: 1.0, ticks: { font: baseFont, color: '#64748b' }, grid: { color: '#e2e8f0' } },
+            },
+            plugins: {
+              legend: { position: 'top', labels: { font: baseFont, color: '#0f172a', boxWidth: 12, usePointStyle: true } },
+              tooltip: {
+                titleFont: baseFont,
+                bodyFont: baseFont,
+                callbacks: {
+                  afterBody: (items) => {
+                    const idx = items[0].dataIndex;
+                    const row = batchDetails[idx];
+                    return `\nMSE: ${row.mse}  |  MAE: ${row.mae}`;
+                  },
+                },
+              },
+            },
+          },
+        });
+      } else if (tabKey === 'shuffle') {
+        benchSubtitle.textContent = 'Random Shuffle (Blade 47, Mode 4) — All Inputs (7) vs. Top 5 Inputs based on sensitivity analysis.';
+        benchFootnote.innerHTML = '<span>Hover bars to inspect exact MSE values.</span><span>Source: mt.pdf (Table 4.2 · Random Shuffle)</span>';
+
+        thesisChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: shuffleDetails.map((d) => d.model),
+            datasets: [
+              { label: 'Spearman ρ', data: shuffleDetails.map((d) => d.spearman), backgroundColor: '#0d9488', borderRadius: 4 },
+              { label: 'R² Score', data: shuffleDetails.map((d) => d.r2), backgroundColor: '#d97706', borderRadius: 4 },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+              x: { ticks: { font: baseFont, color: '#334155' }, grid: { display: false } },
+              y: { min: 0.5, max: 1.0, ticks: { font: baseFont, color: '#64748b' }, grid: { color: '#e2e8f0' } },
+            },
+            plugins: {
+              legend: { position: 'top', labels: { font: baseFont, color: '#0f172a', boxWidth: 12, usePointStyle: true } },
+              tooltip: {
+                titleFont: baseFont,
+                bodyFont: baseFont,
+                callbacks: {
+                  afterBody: (items) => {
+                    const idx = items[0].dataIndex;
+                    return `\nMSE: ${shuffleDetails[idx].mse}`;
+                  },
+                },
+              },
+            },
+          },
+        });
+      } else if (tabKey === 'cv') {
+        benchSubtitle.textContent = '5-Fold Cross-Validation — Generalization across Blade 47 vs. Blade 34 (Spearman ρ and R² Score).';
+        benchFootnote.innerHTML = '<span>Hover bars to inspect MSE per blade. Pyrenn excluded due to Jacobian instability.</span><span>Source: mt.pdf (Tables 4.5 &amp; 4.6)</span>';
+
+        thesisChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: cvModels,
+            datasets: [
+              { label: 'Blade 47 · Spearman ρ', data: cvB47.spearman, backgroundColor: '#0d9488', borderRadius: 4 },
+              { label: 'Blade 34 · Spearman ρ', data: cvB34.spearman, backgroundColor: '#5eead4', borderRadius: 4 },
+              { label: 'Blade 47 · R²', data: cvB47.r2, backgroundColor: '#d97706', borderRadius: 4 },
+              { label: 'Blade 34 · R²', data: cvB34.r2, backgroundColor: '#0f172a', borderRadius: 4 },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+              x: { ticks: { font: baseFont, color: '#334155' }, grid: { display: false } },
+              y: { min: -0.3, max: 0.9, ticks: { font: baseFont, color: '#64748b' }, grid: { color: '#e2e8f0' } },
+            },
+            plugins: {
+              legend: { position: 'top', labels: { font: baseFont, color: '#0f172a', boxWidth: 12, usePointStyle: true } },
+              tooltip: {
+                titleFont: baseFont,
+                bodyFont: baseFont,
+                callbacks: {
+                  afterBody: (items) => {
+                    const idx = items[0].dataIndex;
+                    return `\nMSE Blade 47: ${cvB47.mse[idx]}  |  MSE Blade 34: ${cvB34.mse[idx]}`;
+                  },
+                },
+              },
+            },
+          },
+        });
+      } else if (tabKey === 'sensitivity') {
+        benchSubtitle.textContent = 'Input Feature Sensitivity Analysis (n = 22,684) — Monotonic (Spearman ρ) vs. linear (Pearson r) correlation with blade amplitude.';
+        benchFootnote.innerHTML = '<span>Temp Kendal, Condenser Pressure &amp; LP Inlet show the strongest dependence.</span><span>Source: mt.pdf (Table 4.1)</span>';
+
+        thesisChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: sensitivityData.map((d) => d.feature),
+            datasets: [
+              { label: 'Spearman ρ', data: sensitivityData.map((d) => d.spearman), backgroundColor: '#0d9488', borderRadius: 4 },
+              { label: 'Pearson r', data: sensitivityData.map((d) => d.pearson), backgroundColor: '#d97706', borderRadius: 4 },
+            ],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+              x: { min: 0, max: 1.0, ticks: { font: baseFont, color: '#64748b' }, grid: { color: '#e2e8f0' } },
+              y: { ticks: { font: baseFont, color: '#334155' }, grid: { display: false } },
+            },
+            plugins: {
+              legend: { position: 'top', labels: { font: baseFont, color: '#0f172a', boxWidth: 12, usePointStyle: true } },
+              tooltip: { titleFont: baseFont, bodyFont: baseFont },
+            },
+          },
+        });
+      }
+    }
+
+    document.querySelectorAll('[data-bench-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-bench-tab');
+        document.querySelectorAll('[data-bench-tab]').forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        renderThesisChart(key);
+      });
+    });
+
+    // Initial render
+    renderThesisChart('batch');
+  </script>
+</body>
+</html>
